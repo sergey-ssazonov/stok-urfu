@@ -1,26 +1,65 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* postcss-ignore */
+@theme {
+  --color-primary-green: #16a34a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+    /* font-family: Arial, Helvetica, sans-serif; */
+    /* user-select: none; */
+    -webkit-user-drag: none;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html,
+  body {
+    width: 100vw;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  a,
+  a:link,
+  a:visited {
+    color: inherit;
+    text-decoration: none;
+    word-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    color: #242424;
+    font-weight: 500;
+  }
+
+  ul,
+  li,
+  ul li {
+    list-style: none;
+  }
+
+  /* Scrollbar hide example (Firefox) */
+  * {
+    scrollbar-width: none;
+  }
+
+  /* Scrollbar hide example (WebKit) */
+  ::-webkit-scrollbar {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
